@@ -23,7 +23,7 @@ const buildCss = (props: {
       Buffer.from(`\n/*# sourceMappingURL=${props.output}.map */\n`)
     ])
     const mapJson = Buffer.from(bundled.map as Uint8Array).toString('utf8')
-    const mapObj = JSON.parse(mapJson)
+    const mapObj = JSON.parse(mapJson) as Record<string, unknown>
     delete mapObj['sourcesContent']
     const map = JSON.stringify(mapObj)
     this.emitFile({ type: 'asset', fileName: props.output, source: css })

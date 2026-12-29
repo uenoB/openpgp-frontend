@@ -1,16 +1,10 @@
-import { useCallback, useEffect, useState, useRef } from 'preact/hooks'
+import { useCallback, useState } from 'preact/hooks'
 
 interface Field<Key> {
   readonly key: Key
   readonly label: string
   readonly type?: 'text' | 'password' | undefined
 }
-
-const inputElement = (
-  formRef: { current: HTMLFormElement | null },
-  key: string
-): HTMLInputElement | undefined =>
-  formRef.current?.elements.namedItem(key) as HTMLInputElement | undefined
 
 export const Form = <Key extends string>(
   props: preact.RenderableProps<{
@@ -23,51 +17,44 @@ export const Form = <Key extends string>(
   }>
 ): preact.VNode => {
   const { fields, validate, onSubmit } = props
-  const [ready, setReady] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const formRef = useRef<HTMLFormElement>(null)
-  const getFormData = useCallback((): Record<Key, string> => {
-    const data: Partial<Record<Key, string>> = {}
+  const [formData, setFormData] = useState<Record<Key, string>>(() => {
+    const data = {} as Record<Key, string>
     for (const { key } of fields) {
-      data[key] = inputElement(formRef, key)?.value ?? ''
+      data[key] = ''
     }
-    return data as Record<Key, string>
-  }, [fields])
-  const isValid = useCallback(
-    (data: Record<Key, string>): boolean => {
-      return validate == null || validate(data)
-    },
-    [validate]
+    return data
+  })
+  const ready = validate == null || validate(formData)
+  const handleInput = useCallback(
+    (key: Key) =>
+      (e: InputEvent): void => {
+        const value = (e.currentTarget as HTMLInputElement).value
+        setFormData(prev => ({ ...prev, [key]: value }))
+      },
+    [setFormData]
   )
-  const onInput = useCallback((): void => {
-    setReady(isValid(getFormData()))
-  }, [isValid, getFormData])
   const onSubmitForm = useCallback(
     (e: Event): void => {
       e.preventDefault()
-      if (submitted) return
-      const data = getFormData()
-      const valid = isValid(data)
-      setReady(valid)
-      if (!valid) return
+      if (submitted || !ready) return
       setSubmitted(true)
-      for (const { key, type } of fields) {
-        if (type !== 'password') continue
-        const input = inputElement(formRef, key)
-        if (input != null) input.value = ''
-      }
-      onSubmit(data)
+      setFormData(prev => {
+        const next = { ...prev }
+        for (const { key, type } of fields) {
+          if (type === 'password') next[key] = ''
+        }
+        return next
+      })
+      onSubmit(formData)
     },
-    [fields, onSubmit, submitted, isValid, getFormData]
+    [fields, onSubmit, submitted, ready, formData]
   )
-  useEffect(() => {
-    onInput()
-  }, [onInput])
   return (
-    <form id={props.id} onSubmit={onSubmitForm} ref={formRef}>
+    <form id={props.id} onSubmit={onSubmitForm}>
       <table>
         <tbody>
-          {props.fields.map(field => {
+          {fields.map(field => {
             const id = `${props.id}-${field.key}`
             return (
               <tr key={field.key}>
@@ -79,8 +66,9 @@ export const Form = <Key extends string>(
                     id={id}
                     type={field.type ?? 'text'}
                     name={field.key}
+                    value={formData[field.key]}
                     disabled={submitted}
-                    onInput={onInput}
+                    onInput={handleInput(field.key)}
                   />
                 </td>
               </tr>

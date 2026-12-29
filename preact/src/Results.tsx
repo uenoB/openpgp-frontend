@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'preact/hooks'
+import { useCallback, useEffect, useMemo, useState } from 'preact/hooks'
 import { type Result, type Done, state } from './state'
 import { DeleteButton } from './DeleteButton'
 
 const infoToHTML = (Src: string | preact.ComponentType): preact.VNode => {
   if (typeof Src !== 'string') return <Src />
   const lines = Src.split(/^/m)
-  // eslint-disable-next-line react/jsx-key
+  // eslint-disable-next-line @eslint-react/no-missing-key
   return <p>{lines.map((line, i) => (i > 0 ? [<br />, line] : line))}</p>
 }
 
@@ -23,14 +23,12 @@ const Download: preact.FunctionComponent<{
   done: Done
   children?: never
 }> = ({ done }) => {
-  const [href, setHref] = useState<string>()
+  const href = useMemo(() => URL.createObjectURL(done.data), [done.data])
   useEffect(() => {
-    const url = URL.createObjectURL(done.data)
-    setHref(url)
     return () => {
-      URL.revokeObjectURL(url)
+      URL.revokeObjectURL(href)
     }
-  }, [done])
+  }, [href])
   return (
     <>
       {done.kind != null && (

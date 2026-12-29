@@ -1,6 +1,6 @@
 import * as url from 'node:url'
 import { defineConfig } from 'vite'
-import preact from '@preact/preset-vite'
+import { preact } from '@preact/preset-vite'
 
 export default defineConfig({
   build: {
