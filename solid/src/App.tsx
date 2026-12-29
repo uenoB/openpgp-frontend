@@ -1,5 +1,5 @@
 import type { VoidComponent, JSX } from 'solid-js'
-import { isServer } from 'solid-js/web'
+import { isServer } from '@solidjs/web'
 import { onCleanup, onMount } from 'solid-js'
 import { getMode, getOpenFile, state } from './state'
 import { Droppable } from './Droppable'

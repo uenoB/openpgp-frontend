@@ -78,7 +78,7 @@ export const Results: VoidComponent<{ class?: string | undefined }> = props => (
             'openpgp-new-item': true
           }
           return (
-            <li classList={classList} ref={elem}>
+            <li class={classList} ref={elem}>
               <CloseButton item={item} />
               {infoToHTML(item.result.info)}
             </li>

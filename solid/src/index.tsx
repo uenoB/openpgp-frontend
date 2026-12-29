@@ -1,4 +1,4 @@
-import { render as solidRender } from 'solid-js/web'
+import { render as solidRender } from '@solidjs/web'
 import { App } from './App'
 
 export const render = (element: Element | ShadowRoot): void => {
