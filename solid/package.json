@@ -29,11 +29,11 @@
       "import": "./dist/index.js"
     },
     "./dist/index.jsx": {
-      "types": "./dist/index.d.tsx",
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.jsx"
     },
     "./dist/index.min.jsx": {
-      "types": "./dist/index.min.d.tsx",
+      "types": "./dist/index.min.d.ts",
       "import": "./dist/index.min.jsx"
     },
     "./dist/index.css": "./dist/index.css",
@@ -43,16 +43,14 @@
   "files": [
     "dist/index.css",
     "dist/index.css.map",
-    "dist/index.d.min.ts",
-    "dist/index.d.min.tsx",
     "dist/index.d.ts",
-    "dist/index.d.tsx",
     "dist/index.js",
     "dist/index.js.map",
     "dist/index.jsx",
     "dist/index.jsx.map",
     "dist/index.min.css",
     "dist/index.min.css.map",
+    "dist/index.min.d.ts",
     "dist/index.min.js",
     "dist/index.min.js.map",
     "dist/index.min.jsx",
