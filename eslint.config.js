@@ -1,19 +1,21 @@
 import globals from 'globals'
 import eslintJs from '@eslint/js'
-import eslintTs from 'typescript-eslint'
-import eslintReactRecommended from 'eslint-plugin-react/configs/recommended.js'
-import eslintReactHooks from 'eslint-plugin-react-hooks'
+import * as eslintTs from 'typescript-eslint'
+import eslintReact from '@eslint-react/eslint-plugin'
 import eslintSolidRecommended from 'eslint-plugin-solid/configs/recommended'
 import eslintPromise from 'eslint-plugin-promise'
-import eslintImport from 'eslint-plugin-import'
-import { fixupPluginRules } from '@eslint/compat'
+import { importX } from 'eslint-plugin-import-x'
 
 export default [
-  { ignores: ['**/dist/**/*'] },
+  {
+    ignores: ['**/dist/**/*', 'preact/vite-env.d.ts', 'solid/vite-env.d.ts']
+  },
   { linterOptions: { reportUnusedDisableDirectives: true } },
   eslintJs.configs.recommended,
   eslintPromise.configs['flat/recommended'],
-  { plugins: { import: fixupPluginRules(eslintImport) } },
+  importX.flatConfigs.recommended,
+  importX.flatConfigs.typescript,
+  { languageOptions: { ecmaVersion: 'latest', sourceType: 'module' } },
   {
     // derived from StandardJS
     rules: {
@@ -76,12 +78,13 @@ export default [
       'symbol-description': 'error',
       'unicode-bom': 'error',
       yoda: 'error',
-      'import/export': 'error',
-      'import/first': 'error',
-      'import/no-absolute-path': 'error',
-      'import/no-duplicates': 'error',
-      'import/no-named-default': 'error',
-      'import/no-webpack-loader-syntax': 'error',
+      'import-x/export': 'error',
+      'import-x/first': 'error',
+      'import-x/no-absolute-path': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/no-named-default': 'error',
+      'import-x/no-webpack-loader-syntax': 'error',
+      'import-x/namespace': 'off',
       'promise/no-nesting': 'off',
       'promise/always-return': ['error', { ignoreLastCallback: true }]
     }
@@ -179,23 +182,7 @@ export default [
     files: ['solid/**/*.tsx']
   },
   {
-    ...eslintReactRecommended,
-    files: ['preact/**/*.tsx'],
-    languageOptions: eslintReactRecommended.languageOptions,
-    settings: { react: { version: '16.0' } }
-  },
-  {
-    files: ['preact/**/*.tsx'],
-    plugins: { 'react-hooks': fixupPluginRules(eslintReactHooks) },
-    rules: eslintReactHooks.configs.recommended.rules
-  },
-  {
-    files: ['preact/**/*.tsx'],
-    rules: {
-      'react/jsx-uses-react': 'off',
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off'
-      //'react/no-unknown-property': 'off'
-    }
+    ...eslintReact.configs.recommended,
+    files: ['preact/**/*.tsx']
   }
 ]
