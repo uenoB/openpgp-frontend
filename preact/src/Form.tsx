@@ -62,14 +62,25 @@ export const Form = <Key extends string>(
                   <label htmlFor={id}>{field.label}</label>
                 </th>
                 <td className="openpgp-column-wide">
-                  <input
-                    id={id}
-                    type={field.type ?? 'text'}
-                    name={field.key}
-                    value={formData[field.key]}
-                    disabled={submitted}
-                    onInput={handleInput(field.key)}
-                  />
+                  {field.type === 'password' ? (
+                    <input
+                      id={id}
+                      type="password"
+                      name={field.key}
+                      value={formData[field.key]}
+                      disabled={submitted}
+                      onInput={handleInput(field.key)}
+                    />
+                  ) : (
+                    <input
+                      id={id}
+                      type={field.type ?? 'text'}
+                      name={field.key}
+                      value={formData[field.key]}
+                      disabled={submitted}
+                      onInput={handleInput(field.key)}
+                    />
+                  )}
                 </td>
               </tr>
             )
