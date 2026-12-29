@@ -1,5 +1,6 @@
-import type { VoidComponent, JSX } from 'solid-js'
-import { For, Show, createMemo, onCleanup, onMount } from 'solid-js'
+import type { VoidComponent } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { For, Show, createMemo, onCleanup, onSettled } from 'solid-js'
 import { type Result, type Done, getResults, state } from './state'
 import { DeleteButton } from './DeleteButton'
 
@@ -49,7 +50,7 @@ export const Results: VoidComponent<{ class?: string | undefined }> = props => (
     <For each={Array.from(getResults())}>
       {item => {
         let elem: HTMLLIElement | undefined
-        onMount(() => {
+        onSettled(() => {
           const scroll = item.scroll ?? true
           if (!scroll) return
           window.requestAnimationFrame(() => {

@@ -14,12 +14,10 @@ const readRevocations = async (
   if (type !== openpgp.enums.armor.publicKey) {
     throw Error('Not an armored public key')
   }
-  // OpenPGP's typing of PacketList.fromBinary is wrong
-  const packets = await (openpgp.PacketList.fromBinary(data, {
-    [openpgp.SignaturePacket.tag]: openpgp.SignaturePacket
-  } as unknown as openpgp.AllowedPackets) as unknown as Promise<
-    openpgp.PacketList<openpgp.SignaturePacket>
-  >)
+  const packets = (await openpgp.PacketList.fromBinary(
+    data,
+    new Map([[openpgp.SignaturePacket.tag, openpgp.SignaturePacket]])
+  )) as openpgp.PacketList<openpgp.SignaturePacket>
   if (packets.length <= 0) throw Error('No signature found')
   for (const i of packets) {
     if (i.signatureType !== openpgp.enums.signature.keyRevocation) {

@@ -16,22 +16,27 @@ const pageTitle = (key: PublicKeys): string => {
 }
 
 export const PublicKeyView: VoidComponent = () => {
-  createEffect(() => {
-    const keyring = getKeyring()
-    if (keyring.size <= 0) {
-      document.title = messages._openPgpPublicKeyEncryptionFrontend
-    } else {
-      document.title = messages._openPgpPublicKeys(keyring.size)
+  createEffect(
+    () => getKeyring(),
+    keyring => {
+      if (keyring.size <= 0) {
+        document.title = messages._openPgpPublicKeyEncryptionFrontend
+      } else {
+        document.title = messages._openPgpPublicKeys(keyring.size)
+      }
     }
-  })
+  )
   const validKeys = createMemo(() => getKeyring().validKeys())
   const [unchecked, setUnchecked] = createSignal(Items.from<PublicKey>([]))
   const checkedKeys = createMemo(() => {
     return validKeys().delete(Array.from(unchecked(), i => i.fingerprint))
   })
-  createEffect(() => {
-    state.setProcessor(checkedKeys())
-  })
+  createEffect(
+    () => checkedKeys(),
+    keys => {
+      state.setProcessor(keys)
+    }
+  )
   const allChecked = createMemo(() => {
     return Array.from(validKeys()).every(i => !unchecked().has(i))
   })

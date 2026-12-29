@@ -1,11 +1,11 @@
-import { type VoidComponent, onMount } from 'solid-js'
+import { type VoidComponent, onSettled } from 'solid-js'
 import { PrivateKey } from '../../lib/private-key'
 import { messages } from '../../lib/messages'
 import { state } from './state'
 import { Form } from './Form'
 
 export const NewKey: VoidComponent = () => {
-  onMount(() => {
+  onSettled(() => {
     document.title = messages._openPgpNewKeyPair
   })
   const onSubmit = (

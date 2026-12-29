@@ -8,11 +8,11 @@ interface Stream<X> {
 
 export interface Data {
   readonly data:
-    | Uint8Array
-    | Uint8Array[]
+    | Uint8Array<ArrayBuffer>
+    | Uint8Array<ArrayBuffer>[]
     | string
-    | Stream<Uint8Array | string>
-    | AsyncIterable<Uint8Array | string>
+    | Stream<Uint8Array<ArrayBuffer> | string>
+    | AsyncIterable<Uint8Array<ArrayBuffer> | string>
   readonly filename?: string | undefined
   readonly contentType?: string | undefined
   readonly title?: string | undefined
@@ -21,14 +21,14 @@ export interface Data {
 
 export const readAll = async (
   input: Pick<Data, 'data'>
-): Promise<Uint8Array[]> => {
+): Promise<Uint8Array<ArrayBuffer>[]> => {
   if (ArrayBuffer.isView(input.data)) return [input.data]
   if (Array.isArray(input.data)) return input.data
   if (typeof input.data === 'string') {
     return [new TextEncoder().encode(input.data)]
   }
-  const dst: Uint8Array[] = []
-  const push = (s: string | Uint8Array): unknown =>
+  const dst: Uint8Array<ArrayBuffer>[] = []
+  const push = (s: string | Uint8Array<ArrayBuffer>): unknown =>
     dst.push(typeof s === 'string' ? new TextEncoder().encode(s) : s)
   if (isAsyncIterable(input.data)) {
     for await (const i of input.data) push(i)

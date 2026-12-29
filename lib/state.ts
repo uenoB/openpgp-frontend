@@ -55,7 +55,9 @@ export interface Processor {
 }
 
 export type Files = Iterable<Awaitable<Iterable<Awaitable<Data>>>>
-type OpenFile = (files: Files) => void
+interface OpenFile {
+  readonly open: (files: Files) => void
+}
 
 class Notifier<X> {
   value: X
@@ -262,15 +264,17 @@ export class State<Component> {
           return
         }
       }
-      const openFile: OpenFile = files => {
-        const task = async (): Promise<void> => {
-          for (const array of files) {
-            for (const data of await array) {
-              this.run(await processor.process(await data))
+      const openFile: OpenFile = {
+        open: files => {
+          const task = async (): Promise<void> => {
+            for (const array of files) {
+              for (const data of await array) {
+                this.run(await processor.process(await data))
+              }
             }
           }
+          task().catch(this.fail.bind(this))
         }
-        task().catch(this.fail.bind(this))
       }
       this.#openFileCache ??= new WeakMap()
       this.#openFileCache.set(processor, openFile)

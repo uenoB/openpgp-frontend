@@ -19,9 +19,9 @@ const Main: preact.FunctionComponent<{
 const Top: preact.FunctionComponent<{ children?: never }> = () => {
   const openFile = useNotice(state.openFile)
   return (
-    <Droppable className="openpgp-app" onDrop={openFile}>
+    <Droppable className="openpgp-app" onDrop={openFile?.open}>
       <div className="openpgp-left-column">
-        <Menu onFileOpen={openFile} />
+        <Menu onFileOpen={openFile?.open} />
         <div className="openpgp-main">
           <Main />
         </div>

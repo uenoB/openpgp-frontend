@@ -126,9 +126,12 @@ const PrivateKeyInfo: VoidComponent<{
 export const PrivateKeyView: VoidComponent<{
   privateKey: PrivateKey
 }> = props => {
-  createEffect(() => {
-    document.title = messages._openPgpPrivateKey(props.privateKey.keyID)
-  })
+  createEffect(
+    () => props.privateKey,
+    privateKey => {
+      document.title = messages._openPgpPrivateKey(privateKey.keyID)
+    }
+  )
   const decryptKey = (data: { passphrase: string }): void => {
     const key = props.privateKey
     const task = key.decryptKey(data.passphrase).catch((e: unknown) => {

@@ -1,4 +1,4 @@
-import { type VoidComponent, onMount } from 'solid-js'
+import { type VoidComponent, onSettled } from 'solid-js'
 import { messages } from '../../lib/messages'
 import { getOpenFile, state } from './state'
 import { Anchor } from './Anchor'
@@ -14,7 +14,7 @@ export const openKeyring = (): void => {
 }
 
 export const Menu: VoidComponent = () => {
-  onMount(about)
+  onSettled(about)
   return (
     <div class="openpgp-menu">
       <ul>
@@ -28,7 +28,7 @@ export const Menu: VoidComponent = () => {
           <Anchor onClick={openKeyring}>{messages._keyringMenu}</Anchor>
         </li>
         <li>
-          <FileInput onSelect={getOpenFile()} multiple />
+          <FileInput onSelect={getOpenFile()?.open} multiple />
         </li>
       </ul>
     </div>

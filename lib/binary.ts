@@ -11,13 +11,13 @@ export const binaryToOctets = (src: Uint8Array[]): Octets =>
     })
     .join('') as Octets
 
-export const octetsToBinary = (src: Octets): Uint8Array =>
+export const octetsToBinary = (src: Octets): Uint8Array<ArrayBuffer> =>
   Uint8Array.from(src, x => x.charCodeAt(0))
 
 export const hexdump = (src: Uint8Array): string =>
   Array.from(src, i => i.toString(16).padStart(2, '0')).join('')
 
-export const decodeBase64 = (src: string): Uint8Array => {
+export const decodeBase64 = (src: string): Uint8Array<ArrayBuffer> => {
   src = src.replace(/[-_]/g, i => (i === '-' ? '+' : '/'))
   src += '='.repeat(3 - ((src.length + 3) % 4))
   return octetsToBinary(window.atob(src) as Octets)
@@ -29,7 +29,7 @@ export const encodeBase64 = (src: Uint8Array[]): string => {
   return ret.replace(/=+$/, '')
 }
 
-export const concatBinary = (arrays: Uint8Array[]): Uint8Array => {
+export const concatBinary = (arrays: Uint8Array[]): Uint8Array<ArrayBuffer> => {
   const length = arrays.reduce((z, i) => z + i.length, 0)
   const dst = new Uint8Array(length)
   let offset = 0

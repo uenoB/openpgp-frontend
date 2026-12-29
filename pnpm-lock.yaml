@@ -152,12 +152,12 @@ importers:
         specifier: ^2.0.6
         version: 2.0.6
     devDependencies:
+      '@solidjs/vite-plugin':
+        specifier: ^3.0.1
+        version: 3.0.1(@babel/core@7.29.21(supports-color@7.2.0))(@solidjs/babel-plugin@2.0.5(@babel/core@7.29.21(supports-color@7.2.0)))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))
       vite:
         specifier: ^6.2.6
         version: 6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1)
-      vite-plugin-solid:
-        specifier: ^2.11.6
-        version: 2.11.17(solid-js@2.0.6)(supports-color@7.2.0)(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))
 
 packages:
 
@@ -1062,6 +1062,27 @@ packages:
   '@solidjs/signals@2.0.6':
     resolution: {integrity: sha512-AY8ZIcCPLAuS0MBX0QhDUtZmrah6rvfqIoUYoepDhugQG2IcCJ/qLpmwl+6uilF9K6Rn4ZT1OMqtq1ucgqJ2Dg==}
     engines: {node: '>=22.12.0'}
+
+  '@solidjs/vite-plugin@3.0.1':
+    resolution: {integrity: sha512-dyRU4LJXhzEEgtF32AtUdjqaUuMVYTVLQvhYlT6HcYBvf10yIVmKgW9cg42b5YDxkl6BgAJ9o0OjUnAy3qKb9A==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@babel/core': ^7.23.3 || ^8.0.0
+      '@solidjs/babel-plugin': ^2.0.0
+      '@solidjs/start-devtools': ^1.0.0-next.2
+      '@solidjs/web': ^2.0.0
+      '@testing-library/jest-dom': ^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0
+      solid-js: ^2.0.0
+      vite: ^8.0.0 || ^9.0.0
+    peerDependenciesMeta:
+      '@babel/core':
+        optional: true
+      '@solidjs/babel-plugin':
+        optional: true
+      '@solidjs/start-devtools':
+        optional: true
+      '@testing-library/jest-dom':
+        optional: true
 
   '@solidjs/web@2.0.6':
     resolution: {integrity: sha512-UqhMQIU38ErYq4hGEVnGNzXCkr0I3uOJ4lSEtg2nnd4U9Zi7KkBoxrSZi38AZ1SlZSEKzrbCNcNqAF9BkeDPYQ==}
@@ -4827,6 +4848,20 @@ snapshots:
 
   '@solidjs/signals@2.0.6': {}
 
+  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.21(supports-color@7.2.0))(@solidjs/babel-plugin@2.0.5(@babel/core@7.29.21(supports-color@7.2.0)))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))':
+    dependencies:
+      '@ampproject/remapping': 2.3.0
+      '@solidjs/compiler': 2.0.5
+      '@solidjs/web': 2.0.6(solid-js@2.0.6)
+      magic-string: 0.30.21
+      merge-anything: 5.1.7
+      solid-js: 2.0.6
+      vite: 6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))
+    optionalDependencies:
+      '@babel/core': 7.29.21(supports-color@7.2.0)
+      '@solidjs/babel-plugin': 2.0.5(@babel/core@7.29.21(supports-color@7.2.0))
+
   '@solidjs/web@2.0.6(solid-js@2.0.6)':
     dependencies:
       csstype: 3.2.4
@@ -5143,13 +5178,6 @@ snapshots:
       babel-plugin-jsx-dom-expressions: 0.40.14(@babel/core@7.29.21(supports-color@7.2.0))
     optionalDependencies:
       solid-js: 1.9.21
-
-  babel-preset-solid@1.9.19(@babel/core@7.29.21(supports-color@7.2.0))(solid-js@2.0.6):
-    dependencies:
-      '@babel/core': 7.29.21(supports-color@7.2.0)
-      babel-plugin-jsx-dom-expressions: 0.40.14(@babel/core@7.29.21(supports-color@7.2.0))
-    optionalDependencies:
-      solid-js: 2.0.6
 
   balanced-match@1.0.2: {}
 
@@ -7335,15 +7363,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  solid-refresh@0.6.3(solid-js@2.0.6)(supports-color@7.2.0):
-    dependencies:
-      '@babel/generator': 7.29.21
-      '@babel/helper-module-imports': 7.29.17(supports-color@7.2.0)
-      '@babel/types': 7.29.20
-      solid-js: 2.0.6
-    transitivePeerDependencies:
-      - supports-color
-
   source-map-js@1.3.0: {}
 
   source-map-support@0.5.21:
@@ -7817,19 +7836,6 @@ snapshots:
       merge-anything: 5.1.7
       solid-js: 1.9.21
       solid-refresh: 0.6.3(solid-js@1.9.21)(supports-color@7.2.0)
-      vite: 6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - supports-color
-
-  vite-plugin-solid@2.11.17(solid-js@2.0.6)(supports-color@7.2.0)(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1)):
-    dependencies:
-      '@babel/core': 7.29.21(supports-color@7.2.0)
-      '@types/babel__core': 7.20.5
-      babel-preset-solid: 1.9.19(@babel/core@7.29.21(supports-color@7.2.0))(solid-js@2.0.6)
-      merge-anything: 5.1.7
-      solid-js: 2.0.6
-      solid-refresh: 0.6.3(solid-js@2.0.6)(supports-color@7.2.0)
       vite: 6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1)
       vitefu: 1.1.4(vite@6.4.6(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:

@@ -4,6 +4,8 @@ import type { Data } from './data'
 import { type FeaturesChecked, SingleKey } from './key'
 import { messages } from './messages'
 
+//export type AllowedKeyPackets = openpgp.PublicKeyPacket | openpgp.PublicSubkeyPacket | openpgp.SecretKeyPacket | openpgp.SecretSubkeyPacket | openpgp.UserIDPacket | openpgp.UserAttributePacket | openpgp.SignaturePacket;
+
 export class PublicKey extends SingleKey {
   declare readonly privateKey?: never // distinct from PrivateKey
   readonly publicKey: openpgp.PublicKey
@@ -39,10 +41,9 @@ export class PublicKey extends SingleKey {
     })
   }
 
-  async merge(
-    packets: readonly openpgp.AllowedKeyPackets[]
-  ): Promise<PublicKey> {
-    const packetList = this.publicKey.toPacketList()
+  async merge(packets: readonly openpgp.AnyPacket[]): Promise<PublicKey> {
+    type PacketList = openpgp.PacketList<openpgp.AnyPacket>
+    const packetList: PacketList = this.publicKey.toPacketList()
     const set = new Set<Octets>()
     for (const i of packetList) {
       set.add(binaryToOctets([i.write()]))

@@ -1,4 +1,5 @@
-import { type JSX, For, createSignal, onMount } from 'solid-js'
+import { For, createSignal, onSettled } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 interface Field<Key> {
   readonly key: Key
@@ -43,7 +44,7 @@ export const Form = <Key extends string>(props: {
     }
     props.onSubmit(data)
   }
-  onMount(onInput)
+  onSettled(onInput)
   return (
     <form id={props.id} onSubmit={onSubmitForm} ref={formRef}>
       <table>

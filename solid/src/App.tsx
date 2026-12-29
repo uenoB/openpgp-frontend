@@ -1,6 +1,5 @@
-import type { VoidComponent, JSX } from 'solid-js'
-import { isServer } from '@solidjs/web'
-import { onCleanup, onMount } from 'solid-js'
+import { type VoidComponent, onCleanup, onSettled } from 'solid-js'
+import { type JSX, isServer } from '@solidjs/web'
 import { getMode, getOpenFile, state } from './state'
 import { Droppable } from './Droppable'
 import { Results } from './Results'
@@ -22,16 +21,16 @@ const onHashChange = (): void => {
 
 export const App: VoidComponent = () => {
   if (!isServer) {
-    onMount(() => {
+    onSettled(() => {
       window.addEventListener('hashchange', onHashChange)
     })
     onCleanup(() => {
       window.removeEventListener('hashchange', onHashChange)
     })
-    onMount(onHashChange)
+    onSettled(onHashChange)
   }
   return (
-    <Droppable class="openpgp-app" onDrop={getOpenFile()}>
+    <Droppable class="openpgp-app" onDrop={getOpenFile()?.open}>
       <div class="openpgp-left-column">
         <Menu />
         <div class="openpgp-main">{mainComponent()}</div>
