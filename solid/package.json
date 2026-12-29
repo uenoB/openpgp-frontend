@@ -64,11 +64,11 @@
   ],
   "dependencies": {
     "@solidjs/web": "^2.0.6",
-    "openpgp": "^6.1.0",
+    "openpgp": "^6.4.0",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
-    "vite": "^6.2.6"
+    "vite": "^8.4.6"
   }
 }
