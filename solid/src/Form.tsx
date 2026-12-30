@@ -4,7 +4,7 @@ import type { JSX } from '@solidjs/web'
 interface Field<Key> {
   readonly key: Key
   readonly label: string
-  readonly type?: 'text' | 'password' | undefined
+  readonly type?: 'text' | 'password' | 'checkbox' | undefined
 }
 
 export const Form = <Key extends string>(props: {
@@ -22,7 +22,13 @@ export const Form = <Key extends string>(props: {
     formRef?.elements.namedItem(key) as HTMLInputElement
   const getFormData = (): Record<Key, string> => {
     const data: Partial<Record<Key, string>> = {}
-    for (const { key } of props.fields) data[key] = inputElement(key).value
+    for (const { key, type } of props.fields) {
+      if (type === 'checkbox') {
+        data[key] = inputElement(key).checked ? key : ''
+      } else {
+        data[key] = inputElement(key).value
+      }
+    }
     return data as Record<Key, string>
   }
   const isValid = (data: Record<Key, string>): boolean =>
@@ -54,18 +60,35 @@ export const Form = <Key extends string>(props: {
               const id = `${props.id}-${field.key}`
               return (
                 <tr>
-                  <th>
-                    <label for={id}>{field.label}</label>
-                  </th>
-                  <td class="openpgp-column-wide">
-                    <input
-                      id={id}
-                      type={field.type ?? 'text'}
-                      name={field.key}
-                      disabled={submitted()}
-                      onInput={onInput}
-                    />
-                  </td>
+                  {field.type === 'checkbox' ? (
+                    <td class="openpgp-column-wide" colspan={2}>
+                      <label>
+                        <input
+                          id={id}
+                          type={field.type}
+                          name={field.key}
+                          disabled={submitted()}
+                          onInput={onInput}
+                        />
+                        {field.label}
+                      </label>
+                    </td>
+                  ) : (
+                    <>
+                      <th>
+                        <label for={id}>{field.label}</label>
+                      </th>
+                      <td class="openpgp-column-wide">
+                        <input
+                          id={id}
+                          type={field.type ?? 'text'}
+                          name={field.key}
+                          disabled={submitted()}
+                          onInput={onInput}
+                        />
+                      </td>
+                    </>
+                  )}
                 </tr>
               )
             }}

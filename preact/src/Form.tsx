@@ -3,7 +3,7 @@ import { useCallback, useState } from 'preact/hooks'
 interface Field<Key> {
   readonly key: Key
   readonly label: string
-  readonly type?: 'text' | 'password' | undefined
+  readonly type?: 'text' | 'password' | 'checkbox' | undefined
 }
 
 export const Form = <Key extends string>(
@@ -27,9 +27,10 @@ export const Form = <Key extends string>(
   })
   const ready = validate == null || validate(formData)
   const handleInput = useCallback(
-    (key: Key) =>
+    (key: Key, getValue = true) =>
       (e: InputEvent): void => {
-        const value = (e.currentTarget as HTMLInputElement).value
+        const target = e.currentTarget as HTMLInputElement
+        const value = getValue ? target.value : target.checked ? key : ''
         setFormData(prev => ({ ...prev, [key]: value }))
       },
     [setFormData]
@@ -58,30 +59,48 @@ export const Form = <Key extends string>(
             const id = `${props.id}-${field.key}`
             return (
               <tr key={field.key}>
-                <th>
-                  <label htmlFor={id}>{field.label}</label>
-                </th>
-                <td className="openpgp-column-wide">
-                  {field.type === 'password' ? (
-                    <input
-                      id={id}
-                      type="password"
-                      name={field.key}
-                      value={formData[field.key]}
-                      disabled={submitted}
-                      onInput={handleInput(field.key)}
-                    />
-                  ) : (
-                    <input
-                      id={id}
-                      type={field.type ?? 'text'}
-                      name={field.key}
-                      value={formData[field.key]}
-                      disabled={submitted}
-                      onInput={handleInput(field.key)}
-                    />
-                  )}
-                </td>
+                {field.type === 'checkbox' ? (
+                  <td className="openpgp-column-wide" colspan={2}>
+                    <label>
+                      <input
+                        id={id}
+                        type="checkbox"
+                        name={field.key}
+                        checked={formData[field.key] !== ''}
+                        disabled={submitted}
+                        onInput={handleInput(field.key, false)}
+                      />
+                      {field.label}
+                    </label>
+                  </td>
+                ) : (
+                  <>
+                    <th>
+                      <label htmlFor={id}>{field.label}</label>
+                    </th>
+                    <td className="openpgp-column-wide">
+                      {field.type === 'password' ? (
+                        <input
+                          id={id}
+                          type="password"
+                          name={field.key}
+                          value={formData[field.key]}
+                          disabled={submitted}
+                          onInput={handleInput(field.key)}
+                        />
+                      ) : (
+                        <input
+                          id={id}
+                          type={field.type ?? 'text'}
+                          name={field.key}
+                          value={formData[field.key]}
+                          disabled={submitted}
+                          onInput={handleInput(field.key)}
+                        />
+                      )}
+                    </td>
+                  </>
+                )}
               </tr>
             )
           })}

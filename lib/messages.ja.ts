@@ -76,6 +76,7 @@ export const _owner: string = '所有者'
 export const _ownerName: string = '所有者の名前'
 export const _password: string = 'パスワード'
 export const _passwordOfThisKey: string = 'この鍵のパスワード'
+export const _pqcKey: string = '耐量子暗号鍵を生成（OpenPGP v6, 低互換性）'
 export const _privateKeyExplanation1 = <X>(publicKey: X): Array<string | X> => [
   '秘密鍵を保存するにはこのページをブックマークしてください。',
   'このページを他人に見せないでください。他人とは',

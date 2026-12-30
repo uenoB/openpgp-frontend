@@ -9,7 +9,7 @@ export const NewKey: VoidComponent = () => {
     document.title = messages._openPgpNewKeyPair
   })
   const onSubmit = (
-    data: Record<'name' | 'email' | 'passphrase', string>
+    data: Record<'name' | 'email' | 'passphrase' | 'pqc', string>
   ): void => {
     const task = PrivateKey.generate(data).then(
       async key => await key.decryptKey(data.passphrase)
@@ -19,7 +19,8 @@ export const NewKey: VoidComponent = () => {
   const fields = [
     { key: 'name', label: messages._ownerName },
     { key: 'email', label: messages._email },
-    { key: 'passphrase', label: messages._password, type: 'password' }
+    { key: 'passphrase', label: messages._password, type: 'password' },
+    { key: 'pqc', label: messages._pqcKey, type: 'checkbox' }
   ] as const
   return (
     <>

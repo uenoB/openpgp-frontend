@@ -71,12 +71,21 @@ export class PrivateKey extends SingleKey {
     name: string
     email: string
     passphrase: string
+    pqc: string
   }): Promise<PrivateKey> {
-    const { privateKey } = await openpgp.generateKey({
+    const gen = {
       userIDs: { name: args.name, email: args.email },
       passphrase: args.passphrase,
-      format: 'object'
-    })
+      format: 'object' as const
+    }
+    const { privateKey } =
+      args.pqc !== ''
+        ? await openpgp.generateKey({
+            ...gen,
+            type: 'pqc',
+            config: { v6Keys: true }
+          })
+        : await openpgp.generateKey(gen)
     return new PrivateKey({
       privateKey,
       primaryUser: (await privateKey.getPrimaryUser()).user.userID,

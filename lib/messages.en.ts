@@ -82,6 +82,8 @@ export const _owner: string = 'Owner'
 export const _ownerName: string = 'Owner Name'
 export const _password: string = 'Password'
 export const _passwordOfThisKey: string = 'Password of this key'
+export const _pqcKey: string =
+  'Generate post-quantum encryption key (OpenPGP v6, low compatibility)'
 export const _privateKeyExplanation1 = <X>(publicKey: X): Array<string | X> => [
   'Bookmark this page to save this private key. Do NOT share this page with',
   ' others. Share ',
