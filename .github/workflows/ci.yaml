@@ -26,9 +26,9 @@ jobs:
       - run: pnpm prettier -c .
       - run: (cd preact && pnpm tsc)
       - run: (cd solid && pnpm tsc)
+      - run: pnpm build
       - run: pnpm eslint .
       - run: pnpm stylelint .
-      - run: pnpm build
   release:
     needs: check
     if: github.ref == 'refs/heads/latest' || github.ref == 'refs/heads/next'
