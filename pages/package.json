@@ -12,6 +12,6 @@
     "parse5": "^8.1.1",
     "terser": "^5.51.4",
     "vite": "^8.4.6",
-    "vite-plugin-solid": "^2.11.17"
+    "@solidjs/vite-plugin": "^3.0.1"
   }
 }

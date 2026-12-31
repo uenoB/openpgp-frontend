@@ -3,7 +3,7 @@ import * as url from 'node:url'
 import * as crypto from 'node:crypto'
 import * as vite from 'vite'
 import * as parse5 from 'parse5'
-import solid from 'vite-plugin-solid'
+import solid from '@solidjs/vite-plugin'
 import htmlMinifier from 'html-minifier-terser'
 
 const cwd = new URL('.', import.meta.url)
