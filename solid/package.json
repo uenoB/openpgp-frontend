@@ -1,6 +1,6 @@
 {
   "name": "openpgp-frontend-solid",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "An OpenPGP frontend using Solid.js",
   "homepage": "https://github.com/uenoB/openpgp-frontend#readme",
   "repository": {
