@@ -59,7 +59,7 @@ export const Results: VoidComponent<{ class?: string | undefined }> = props => (
         })
         if (item.result == null) {
           return (
-            <li class="openpgp-result-runnning" ref={elem}>
+            <li class="openpgp-result-runnning" ref={e => (elem = e)}>
               <p>
                 <span class="openpgp-wait">processing...</span>
               </p>
@@ -67,7 +67,10 @@ export const Results: VoidComponent<{ class?: string | undefined }> = props => (
           )
         } else if (item.result.data != null) {
           return (
-            <li class="openpgp-new-item openpgp-result-done" ref={elem}>
+            <li
+              class="openpgp-new-item openpgp-result-done"
+              ref={e => (elem = e)}
+            >
               <CloseButton item={item} />
               <Download done={item.result} />
             </li>
@@ -79,7 +82,7 @@ export const Results: VoidComponent<{ class?: string | undefined }> = props => (
             'openpgp-new-item': true
           }
           return (
-            <li class={classList} ref={elem}>
+            <li class={classList} ref={e => (elem = e)}>
               <CloseButton item={item} />
               {infoToHTML(item.result.info)}
             </li>

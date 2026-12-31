@@ -52,7 +52,7 @@ export const Form = <Key extends string>(props: {
   }
   onSettled(onInput)
   return (
-    <form id={props.id} onSubmit={onSubmitForm} ref={formRef}>
+    <form id={props.id} onSubmit={onSubmitForm} ref={e => (formRef = e)}>
       <table>
         <tbody>
           <For each={props.fields}>
