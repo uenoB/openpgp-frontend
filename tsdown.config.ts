@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { type UserConfig, type TsdownPlugin, defineConfig } from 'tsdown'
@@ -6,6 +7,9 @@ import solid from 'unplugin-solid/rolldown'
 
 const banner = (dir: string): string =>
   `/*! openpgp-frontend-${dir}, Copyright (C) Katsuhiro Ueno, MIT license */`
+
+const solidLicense = readFileSync('solid/node_modules/solid-js/LICENSE', 'utf8')
+const preactLicense = readFileSync('preact/node_modules/preact/LICENSE', 'utf8')
 
 const buildCss = (props: {
   dir: string
@@ -99,7 +103,7 @@ const preactConfig: UserConfig = {
   root: 'preact/src',
   entry: 'preact/src/index.tsx',
   outDir: 'preact/dist',
-  tsconfig: 'preact/tsconfig.build.json',
+  tsconfig: 'preact/tsconfig.json',
   deps: { neverBundle: true },
   minify: { mangle: false, codegen: { removeWhitespace: false } },
   sourcemap: true,
@@ -107,7 +111,7 @@ const preactConfig: UserConfig = {
     banner: banner('preact'),
     sourcemapExcludeSources: true
   },
-  outExtensions: () => ({ js: '.js' }),
+  outExtensions: () => ({ js: '.jsx' }),
   dts: true
 }
 
@@ -115,7 +119,7 @@ const solidConfig: UserConfig = {
   root: 'solid/src',
   entry: 'solid/src/index.tsx',
   outDir: 'solid/dist',
-  tsconfig: 'solid/tsconfig.build.json',
+  tsconfig: 'solid/tsconfig.json',
   deps: { neverBundle: true },
   minify: { mangle: false, codegen: { removeWhitespace: false } },
   sourcemap: true,
@@ -123,16 +127,22 @@ const solidConfig: UserConfig = {
     banner: banner('solid'),
     sourcemapExcludeSources: true
   },
-  outExtensions: () => ({ js: '.js' }),
+  outExtensions: () => ({ js: '.jsx' }),
   dts: true
 }
 
 export default defineConfig([
+  preactConfig,
   {
     ...preactConfig,
-    platform: 'browser',
+    tsconfig: 'preact/tsconfig.build.json',
     deps: { onlyBundle: ['preact'], neverBundle: ['openpgp'] },
+    outputOptions: {
+      banner: `${banner('preact')}/*! preact\n${preactLicense}*/`,
+      sourcemapExcludeSources: true
+    },
     outExtensions: () => ({ js: '.min.js', dts: '.min.d.ts' }),
+    platform: 'browser',
     dts: false,
     minify: true,
     plugins: [
@@ -157,19 +167,20 @@ export default defineConfig([
       buildHtml({ dir: 'preact', output: 'index.html' })
     ]
   },
-  {
-    ...preactConfig,
-    tsconfig: 'preact/tsconfig.json',
-    outExtensions: () => ({ js: '.jsx' })
-  },
+  solidConfig,
   {
     ...solidConfig,
-    platform: 'browser',
+    tsconfig: 'preact/tsconfig.build.json',
     deps: {
       onlyBundle: ['solid-js', '@solidjs/signals', '@solidjs/web'],
       neverBundle: ['openpgp']
     },
+    outputOptions: {
+      banner: `${banner('solid')}/*! solid-js\n${solidLicense}*/`,
+      sourcemapExcludeSources: true
+    },
     outExtensions: () => ({ js: '.min.js', dts: '.min.d.ts' }),
+    platform: 'browser',
     dts: false,
     minify: true,
     plugins: [
@@ -194,10 +205,5 @@ export default defineConfig([
       }),
       buildHtml({ dir: 'solid', output: 'index.html' })
     ]
-  },
-  {
-    ...solidConfig,
-    tsconfig: 'solid/tsconfig.json',
-    outExtensions: () => ({ js: '.jsx' })
   }
 ])
