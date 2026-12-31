@@ -10,7 +10,9 @@
   },
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -21,40 +23,30 @@
   "module": "dist/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.min.d.ts",
-      "import": "./dist/index.min.js"
+      "solid": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.jsx"
+      },
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "types": "./dist/index.d.ts"
     },
-    "./dist/index.js": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./dist/index.jsx": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.jsx"
-    },
-    "./dist/index.min.jsx": {
-      "types": "./dist/index.min.d.ts",
-      "import": "./dist/index.min.jsx"
-    },
-    "./dist/index.css": "./dist/index.css",
-    "./dist/index.min.css": "./dist/index.min.css",
+    "./index.css": "./dist/index.css",
+    "./theme.css": "./dist/theme.css",
     "./package.json": "./package.json"
   },
   "files": [
+    "dist/index.js",
+    "dist/index.js.map",
     "dist/index.css",
     "dist/index.css.map",
     "dist/index.d.ts",
-    "dist/index.js",
-    "dist/index.js.map",
     "dist/index.jsx",
     "dist/index.jsx.map",
-    "dist/index.min.css",
-    "dist/index.min.css.map",
-    "dist/index.min.d.ts",
-    "dist/index.min.js",
-    "dist/index.min.js.map",
-    "dist/index.min.jsx",
-    "dist/index.min.jsx.map"
+    "dist/theme.css",
+    "dist/theme.css.map"
   ],
   "keywords": [
     "openpgp",
@@ -63,12 +55,16 @@
     "solid-js"
   ],
   "dependencies": {
+    "openpgp": "^6.4.0"
+  },
+  "peerDependencies": {
     "@solidjs/web": "^2.0.6",
-    "openpgp": "^6.4.0",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6",
     "vite": "^8.4.6"
   }
 }

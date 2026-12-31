@@ -10,7 +10,9 @@
   },
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -21,23 +23,11 @@
   "module": "dist/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.min.d.ts",
-      "import": "./dist/index.min.js"
-    },
-    "./dist/index.js": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./dist/index.jsx": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.jsx"
-    },
-    "./dist/index.min.jsx": {
-      "types": "./dist/index.min.d.ts",
-      "import": "./dist/index.min.jsx"
-    },
-    "./dist/index.css": "./dist/index.css",
-    "./dist/index.min.css": "./dist/index.min.css",
+    "./index.css": "./dist/index.css",
+    "./theme.css": "./dist/theme.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -46,15 +36,8 @@
     "dist/index.d.ts",
     "dist/index.js",
     "dist/index.js.map",
-    "dist/index.jsx",
-    "dist/index.jsx.map",
-    "dist/index.min.css",
-    "dist/index.min.css.map",
-    "dist/index.min.d.ts",
-    "dist/index.min.js",
-    "dist/index.min.js.map",
-    "dist/index.min.jsx",
-    "dist/index.min.jsx.map"
+    "dist/theme.css",
+    "dist/theme.css.map"
   ],
   "keywords": [
     "openpgp",
@@ -62,11 +45,14 @@
     "preact"
   ],
   "dependencies": {
-    "openpgp": "^6.4.0",
-    "preact": "^11.3.0"
+    "openpgp": "^6.4.0"
+  },
+  "peerDependencies": {
+    "preact": "^10.29.8 || ^11.3.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "preact": "^11.3.0",
     "vite": "^8.4.6"
   }
 }
