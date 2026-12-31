@@ -1,1 +1,1 @@
-packages: [lib, preact, pages, solid, release]
+packages: [lib, pages, preact, sample/*, solid, release]

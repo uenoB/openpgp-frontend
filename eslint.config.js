@@ -171,10 +171,11 @@ export default [
   },
   {
     files: ['**/*.js'],
+    ignores: ['sample/*/index.js'],
     languageOptions: { globals: globals.node }
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'sample/*/index.js'],
     languageOptions: { globals: globals.browser }
   },
   {
