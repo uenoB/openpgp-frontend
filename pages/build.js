@@ -4,7 +4,7 @@ import * as crypto from 'node:crypto'
 import * as vite from 'vite'
 import * as parse5 from 'parse5'
 import solid from '@solidjs/vite-plugin'
-import htmlMinifier from 'html-minifier-terser'
+import * as htmlMinifier from 'html-minifier-terser'
 
 const cwd = new URL('.', import.meta.url)
 const root = new URL('..', cwd)
